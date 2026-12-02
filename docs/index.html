@@ -456,10 +456,11 @@ const haptic = () => { try{ navigator.vibrate?.(8); }catch{} };
 function repoFromLocation(){
   const q = new URLSearchParams(location.search).get('repo');
   if (q) { try{localStorage.setItem('repo', q)}catch{}; return q; }
-  try{ const r = localStorage.getItem('repo'); if (r) return r; }catch{}
+  // En GitHub Pages manda la dirección (así sigue funcionando si se renombra el repo)
   const m = location.hostname.match(/^([^.]+)\.github\.io$/);
   const name = location.pathname.split('/').filter(Boolean)[0];
-  return m && name ? `${m[1]}/${name}` : null;
+  if (m && name) return `${m[1]}/${name}`;
+  try{ return localStorage.getItem('repo'); }catch{ return null; }
 }
 const REPO = repoFromLocation();
 const API = `https://api.github.com/repos/${REPO}`;
