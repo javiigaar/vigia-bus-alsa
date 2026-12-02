@@ -3,147 +3,456 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vigía Bus 18:00</title>
-<meta name="theme-color" content="#0f766e">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>">
+<title>Vigía Bus</title>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vigía Bus">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
 <style>
+/* ───────── Tokens ───────── */
 :root{
-  --bg:#f6f7f5; --card:#ffffff; --ink:#17201d; --muted:#66716d; --line:#e3e7e4;
-  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e1f2ef;
-  --ok:#15803d; --ok-soft:#dcfce7; --full:#b91c1c; --full-soft:#fee2e2; --none:#94a3b8; --none-soft:#eef1f4;
-  --sel:#0f766e; --radius:14px;
+  color-scheme: light dark;
+  --bg:#f2f2f7;
+  --label:#000; --label2:rgba(60,60,67,.64); --label3:rgba(60,60,67,.3); --sep:rgba(60,60,67,.16);
+  --fill:rgba(118,118,128,.12); --fill2:rgba(118,118,128,.07);
+  --group:rgba(255,255,255,.92);
+  --glass:rgba(255,255,255,.56); --glass-strong:rgba(248,248,250,.88);
+  --glass-edge:rgba(255,255,255,.75); --glass-hi:rgba(255,255,255,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 10px 32px rgba(16,48,44,.09);
+  --accent:#0d9488; --accent-2:#0ea5a4; --accent-tint:rgba(13,148,136,.13); --on-accent:#fff;
+  --green:#28b14c; --red:#ff3b30; --gray:#8e8e93;
+  --green-tint:rgba(52,199,89,.15); --red-tint:rgba(255,59,48,.12); --gray-tint:rgba(142,142,147,.15);
+  --blob1:rgba(45,212,191,.38); --blob2:rgba(56,189,248,.30); --blob3:rgba(52,211,153,.26);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --r-card:26px; --r-ctrl:14px;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e1311; --card:#161d1a; --ink:#e7ecea; --muted:#93a19c; --line:#26302c;
-    --accent:#2dd4bf; --accent-ink:#06201c; --accent-soft:#123430;
-    --ok:#4ade80; --ok-soft:#12301e; --full:#f87171; --full-soft:#3a1717; --none:#64748b; --none-soft:#1d2428;
-    --sel:#2dd4bf;
+  :root{
+    --bg:#000;
+    --label:#fff; --label2:rgba(235,235,245,.64); --label3:rgba(235,235,245,.28); --sep:rgba(84,84,88,.55);
+    --fill:rgba(118,118,128,.26); --fill2:rgba(118,118,128,.16);
+    --group:rgba(44,44,46,.9);
+    --glass:rgba(28,28,30,.5); --glass-strong:rgba(24,24,26,.86);
+    --glass-edge:rgba(255,255,255,.09); --glass-hi:rgba(255,255,255,.1);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 36px rgba(0,0,0,.45);
+    --accent:#2dd4bf; --accent-2:#22d3ee; --accent-tint:rgba(45,212,191,.17); --on-accent:#03241f;
+    --green:#30d158; --red:#ff453a; --gray:#98989f;
+    --green-tint:rgba(48,209,88,.17); --red-tint:rgba(255,69,58,.17); --gray-tint:rgba(142,142,147,.2);
+    --blob1:rgba(20,184,166,.30); --blob2:rgba(14,116,144,.32); --blob3:rgba(16,185,129,.18);
   }
 }
+
+/* ───────── Base ───────── */
 *{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:720px;margin:0 auto;padding:16px 16px 64px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}
-h1{font-size:22px;margin:0;letter-spacing:-.01em}
-h1 small{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
-h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
-button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;touch-action:manipulation}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-button:disabled{opacity:.5;cursor:default}
-.icon-btn{padding:8px 10px;line-height:1}
-input{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;width:100%}
-label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.status-line{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
-.dot.V{background:var(--ok)} .dot.F{background:var(--full)} .dot.absent,.dot.unknown{background:var(--none)}
+body{
+  background:var(--bg); color:var(--label);
+  font:400 1.0625rem/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:none; min-height:100dvh;
+}
+body.sheet-open{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:16px;height:16px}
+.ic.xs{width:13px;height:13px;stroke-width:2.4}
 
-/* calendario */
-.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.cal-head strong{font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:440px;margin:0 auto}
-.wd{font-size:11px;text-align:center;color:var(--muted);padding:4px 0;text-transform:uppercase}
-.day{aspect-ratio:1/1;border-radius:10px;border:1px solid transparent;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;position:relative}
-.day:hover:not(:disabled){border-color:var(--line)}
-.day.weekend-fri{font-weight:600}
-.day.today{border-color:var(--muted)}
-.day.sel{background:var(--accent-soft);border-color:var(--sel)}
-.day:disabled{color:var(--line);background:none}
-.day .dot{width:7px;height:7px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+/* Fondo ambiental estático: da algo que difuminar al cristal */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60vmax 45vmax at 8% -5%, var(--blob1), transparent 62%),
+  radial-gradient(50vmax 40vmax at 105% 18%, var(--blob2), transparent 60%),
+  radial-gradient(60vmax 50vmax at 50% 110%, var(--blob3), transparent 62%),
+  var(--bg)}
+
+/* ───────── Material ───────── */
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(30px) saturate(185%); backdrop-filter:blur(30px) saturate(185%);
+  border:.5px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-hi), var(--shadow);
+}
+.card{border-radius:var(--r-card);padding:18px}
+
+/* ───────── Barra de navegación ───────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top)}
+.nav::before{content:"";position:absolute;inset:0;background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(24px) saturate(185%);backdrop-filter:blur(24px) saturate(185%);
+  border-bottom:.5px solid var(--sep);opacity:0;transition:opacity .25s ease}
+.nav.scrolled::before{opacity:1}
+.nav-inner{position:relative;height:54px;max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  padding:0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left))}
+.nav-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:650;font-size:1.0625rem;letter-spacing:-.01em;opacity:0;white-space:nowrap;pointer-events:none}
+.nav-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--accent);transition:transform .1s ease-out}
+.nav-btn:active{transform:scale(.9)}
+.nav-btn .ic{width:21px;height:21px}
+.spinning .spin-target{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ───────── Página ───────── */
+main{max-width:1120px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 60px) max(16px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
+.hero{padding:4px 4px 18px}
+.route{display:flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:600;color:var(--label2);letter-spacing:.01em}
+.app-badge{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,#2dd4bf,#0f766e);box-shadow:0 2px 8px rgba(13,148,136,.35), inset 0 1px 0 rgba(255,255,255,.35)}
+.app-badge .ic{width:16px;height:16px;stroke-width:2.2}
+h1{font-size:2.25rem;line-height:1.05;letter-spacing:-.028em;font-weight:800;margin:8px 0 4px}
+.sub{color:var(--label2);font-size:.9375rem;margin:0;font-variant-numeric:tabular-nums}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width: 900px){
+  .layout{grid-template-columns:minmax(380px,440px) minmax(0,1fr);gap:24px;align-items:start}
+  h1{font-size:2.75rem}
+}
+@media (min-width: 900px) and (min-height: 960px){ .col-left{position:sticky;top:calc(env(safe-area-inset-top) + 70px)} }
+@media (min-width: 600px) and (max-width: 899px){ main{max-width:640px} }
+
+/* ───────── Estado del vigilante ───────── */
+.status-head{display:flex;align-items:center;gap:12px}
+.pulse{position:relative;width:12px;height:12px;border-radius:50%;background:var(--gray);flex:none}
+.pulse.on{background:var(--green)}
+.pulse.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--green);opacity:0;animation:ping 1.8s var(--ease) infinite}
+.pulse.err{background:var(--red)}
+@keyframes ping{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.status-title{font-weight:650;font-size:1.0625rem;letter-spacing:-.01em}
+.status-sub{font-size:.8125rem;color:var(--label2);margin-top:1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{border-radius:16px;padding:12px 12px 10px;text-align:left;background:var(--fill2);transition:transform .1s ease-out}
+.stat:active{transform:scale(.96)}
+.stat b{display:block;font-size:1.75rem;line-height:1.1;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--label2);font-weight:600;letter-spacing:.01em}
+.stat.ok{background:var(--green-tint)} .stat.ok b{color:var(--green)}
+.stat.full{background:var(--red-tint)} .stat.full b{color:var(--red)}
+.stat.none b{color:var(--label2)}
+.btn-primary{width:100%;height:50px;border-radius:var(--r-ctrl);display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,white),var(--accent));color:var(--on-accent);font-weight:650;font-size:1.0625rem;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 32%,transparent), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .1s ease-out, filter .1s ease-out}
+.btn-primary:active{transform:scale(.97);filter:brightness(.94)}
+.btn-primary:disabled{opacity:.55}
+.btn-primary.loading .ic{animation:spin .9s linear infinite}
+
+/* ───────── Calendario ───────── */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month{font-size:1.25rem;font-weight:750;letter-spacing:-.02em}
+.month .yr{color:var(--label2);font-weight:600}
+.circle-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--accent);transition:transform .1s ease-out}
+.circle-btn:active{transform:scale(.9)}
+.circle-btn .ic{width:18px;height:18px;stroke-width:2.5}
+.cal-nav{display:flex;gap:8px}
+.wds{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px}
+.wds span{text-align:center;font-size:.6875rem;font-weight:650;color:var(--label2);letter-spacing:.04em}
+.cal-vp{overflow:hidden;touch-action:pan-y;margin:0 -8px;padding:0 8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;will-change:transform}
+.day{position:relative;aspect-ratio:1/1.16;display:grid;place-items:start center;padding-top:2px;font-variant-numeric:tabular-nums}
+.day .n{width:min(40px,88%);aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;font-size:1.0625rem;font-weight:500;
+  transition:background-color .18s ease,color .18s ease,transform .1s ease-out}
+.day:active:not(:disabled) .n{transform:scale(.88)}
+.day.wk .n{font-weight:650}
+.day.today .n{color:var(--accent);font-weight:750}
+.day.sel .n{background:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 35%,transparent)}
+.day:disabled{cursor:default}
+.day:disabled .n{color:var(--label3);font-weight:450}
+.day .dot{position:absolute;bottom:2px;left:50%;width:6px;height:6px;transform:translateX(-50%)}
+@media (hover:hover){ .day:hover:not(:disabled):not(.sel) .n{background:var(--fill2)} }
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none;background:var(--gray)}
+.dot.V{background:var(--green)} .dot.F{background:var(--red)} .dot.absent,.dot.unknown{background:var(--gray)}
+.dot.pend{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gray)}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;min-height:30px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--label2);font-weight:500}
 .legend span{display:flex;align-items:center;gap:5px}
-.save-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
-.pending{font-size:13px;color:var(--accent)}
+.save{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--fill2);color:var(--label2);
+  transition:opacity .25s ease, transform .35s var(--ease)}
+.save:empty{opacity:0;transform:scale(.92);padding:0}
+.save.ok{background:var(--green-tint);color:var(--green)}
+.save.err{background:var(--red-tint);color:var(--red)}
+.save.busy{background:var(--accent-tint);color:var(--accent)}
+.save.busy .ic.spin{animation:spin .9s linear infinite}
+.save button{color:inherit;text-decoration:underline;font-weight:700}
 
-/* fechas */
-.date-item{border-top:1px solid var(--line);padding:14px 0}
-.date-item:first-of-type{border-top:0;padding-top:0}
-.date-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.date-title{font-weight:650;font-size:16px}
-.pill{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.pill.V{background:var(--ok-soft);color:var(--ok)} .pill.F{background:var(--full-soft);color:var(--full)} .pill.absent,.pill.unknown{background:var(--none-soft);color:var(--muted)}
-.services{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.svc{display:flex;align-items:center;gap:10px;font-size:14px}
-.svc .t{font-variant-numeric:tabular-nums;font-weight:600;width:96px}
-.svc .s{color:var(--muted)}
-.svc .tag{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:0 5px}
-.hist{margin-top:10px;font-size:13px;color:var(--muted)}
-.hist ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
-.hist li{display:flex;gap:8px;align-items:baseline}
-.hist li b{color:var(--ink);font-weight:600}
-.missed{color:var(--full)}
-details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
-.empty{color:var(--muted);text-align:center;padding:12px 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
-.toast.show{opacity:1}
-.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
-.hint a{color:var(--accent)}
+/* ───────── Lista de fechas ───────── */
+.section-title{display:flex;align-items:baseline;gap:8px;font-size:1.375rem;font-weight:750;letter-spacing:-.02em;margin:6px 4px 10px}
+.section-title .count{font-size:.9375rem;color:var(--label2);font-weight:600}
+.list{border-radius:var(--r-card);overflow:hidden}
+.item{padding:16px 16px 16px 16px;position:relative;transition:background-color .6s ease}
+.item + .item::before{content:"";position:absolute;top:0;left:80px;right:0;border-top:.5px solid var(--sep)}
+.item.flash{background:var(--accent-tint);transition:none}
+.item-head{display:flex;gap:14px;align-items:center}
+.chip{width:50px;flex:none;border-radius:12px;overflow:hidden;text-align:center;background:var(--group);box-shadow:0 1px 3px rgba(0,0,0,.08), inset 0 0 0 .5px var(--sep)}
+.chip .dw{display:block;font-size:.625rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);padding:2px 0 1px}
+.chip .dn{display:block;font-size:1.375rem;font-weight:700;line-height:1.35;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.chip.V .dw{background:var(--green)} .chip.F .dw{background:var(--red)} .chip.absent .dw,.chip.unknown .dw{background:var(--gray)}
+.item-main{flex:1;min-width:0}
+.item-title{font-weight:650;font-size:1rem;letter-spacing:-.01em}
+.item-sub{font-size:.8125rem;color:var(--label2);margin-top:1px}
+.pill{font-size:.75rem;font-weight:650;border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.pill.V{background:var(--green-tint);color:var(--green)} .pill.F{background:var(--red-tint);color:var(--red)} .pill.absent,.pill.unknown{background:var(--gray-tint);color:var(--label2)}
+.pill.new{background:var(--accent-tint);color:var(--accent)}
+@media (min-width: 500px){ .item-body{margin-left:64px} }
+.svcs{margin-top:12px;border-radius:14px;background:var(--fill2);padding:2px 12px}
+.svc{display:flex;align-items:center;gap:10px;font-size:.9375rem;padding:9px 0}
+.svc + .svc{border-top:.5px solid var(--sep)}
+.svc-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.svc .t{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.svc .t .arr{color:var(--label3);margin:0 4px}
+.svc .s{color:var(--label2);font-size:.8125rem}
+.tag{font-size:.6875rem;font-weight:700;color:var(--accent);background:var(--accent-tint);border-radius:6px;padding:1px 6px;letter-spacing:.02em}
+.svc.empty{color:var(--label2);font-size:.8125rem}
+.hist{margin-top:12px;font-size:.8125rem;color:var(--label2)}
+.hist-title{font-weight:650;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.hist ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.hist li{display:flex;gap:8px;align-items:flex-start}
+.hist li .ic{margin-top:2px;color:var(--green)}
+.hist li b{color:var(--label);font-weight:650}
+.hist .live{color:var(--green);font-weight:700}
+.missed{color:var(--red);font-weight:600}
+details{margin-top:10px}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:.8125rem;font-weight:600;color:var(--accent)}
+summary::-webkit-details-marker{display:none}
+summary .ic{transition:transform .3s var(--ease)}
+details[open] summary .ic{transform:rotate(180deg)}
+.empty-state{padding:36px 24px;text-align:center;color:var(--label2)}
+.empty-state .ic{width:40px;height:40px;stroke-width:1.6;color:var(--accent);margin-bottom:10px}
+.empty-state b{display:block;color:var(--label);font-size:1.0625rem;margin-bottom:4px}
+
+/* ───────── Hoja de ajustes ───────── */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.34);opacity:0}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;display:flex;flex-direction:column;
+  max-height:calc(100dvh - env(safe-area-inset-top) - 20px);border-radius:30px 30px 0 0;
+  background:var(--glass-strong);-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);
+  border:.5px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi), 0 -10px 40px rgba(0,0,0,.18);
+  transform:translate3d(0,var(--y,110vh),0);will-change:transform}
+@media (min-width: 700px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(540px,calc(100vw - 48px));max-height:min(760px,90dvh);border-radius:30px;
+    transform:translate3d(-50%,calc(-50% + var(--y,110vh)),0)}
+}
+.sheet-head{touch-action:none;cursor:grab;padding:6px 16px 6px;flex:none}
+.grabber{width:38px;height:5px;border-radius:3px;background:var(--label3);margin:2px auto 8px}
+.sheet-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:36px}
+.sheet-bar h2{grid-column:2;margin:0;font-size:1.0625rem;font-weight:700;letter-spacing:-.01em}
+.sheet-bar .done{grid-column:3;justify-self:end;color:var(--accent);font-weight:650;padding:6px 4px}
+.sheet-body{overflow:auto;overscroll-behavior:contain;padding:8px 16px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.g-label{font-size:.75rem;font-weight:650;color:var(--label2);text-transform:uppercase;letter-spacing:.05em;margin:18px 16px 7px}
+.g-label:first-child{margin-top:6px}
+.group{background:var(--group);border-radius:16px;overflow:hidden}
+.g-row{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;position:relative}
+.g-row + .g-row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.g-row label{flex:1;font-size:1.0625rem}
+.g-row input{font:inherit;font-size:1.0625rem;border:0;background:none;color:var(--label);padding:12px 0;min-width:0}
+.g-row input[type=password]{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1rem}
+.g-row input[type=time]{text-align:right;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.g-row input:focus{outline:none}
+.g-row .lead{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.g-row .lead .ic{width:17px;height:17px}
+.lead.teal{background:linear-gradient(150deg,#2dd4bf,#0d9488)} .lead.blue{background:linear-gradient(150deg,#60a5fa,#2563eb)}
+.lead.orange{background:linear-gradient(150deg,#fbbf24,#f97316)} .lead.indigo{background:linear-gradient(150deg,#a78bfa,#6366f1)}
+button.g-row{width:100%;text-align:left;font-size:1.0625rem;transition:background-color .15s}
+button.g-row:active{background:var(--fill)}
+button.g-row .grow{flex:1}
+button.g-row .chev{color:var(--label3)}
+.g-foot{font-size:.8125rem;color:var(--label2);margin:7px 16px 0;line-height:1.4}
+.g-foot b{color:var(--label);font-weight:600}
+.tok-ok{color:var(--green)!important;font-weight:600} .tok-bad{color:var(--red)!important;font-weight:600}
+.steps{margin:10px 0 0;padding:14px 16px 14px 36px;border-radius:16px;background:var(--accent-tint);font-size:.875rem;line-height:1.5}
+.steps li{margin:3px 0}
+.sheet-actions{margin-top:22px}
+
+/* ───────── HUD (avisos) ───────── */
+.hud{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);z-index:60;display:flex;align-items:center;gap:8px;
+  width:max-content;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;font-size:.875rem;font-weight:600;
+  transform:translate3d(-50%,-150%,0) scale(.92);opacity:0;pointer-events:none;
+  transition:transform .55s var(--ease), opacity .3s ease}
+.hud.show{transform:translate3d(-50%,0,0) scale(1);opacity:1}
+.hud .ic{color:var(--accent)}
+
+/* ───────── Accesibilidad ───────── */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important}
+  .hud{transition:opacity .2s ease}
+  .hud,.hud.show{transform:translate3d(-50%,0,0)}
+}
+@media (prefers-reduced-transparency: reduce){
+  .glass,.sheet,.nav::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass{background:var(--group)} .sheet,.nav::before{background:var(--bg)}
+  .ambient{background:var(--bg)}
+}
+@media (prefers-contrast: more){
+  .glass,.sheet{border:1px solid var(--label3)}
+  .glass{background:var(--group)}
+}
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"></div>
+
+<!-- Iconos (estilo trazo redondeado) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="15" rx="3"/><path d="M4.5 11h15"/><path d="M9 6h6"/><circle cx="8.5" cy="14.5" r=".6"/><circle cx="15.5" cy="14.5" r=".6"/><path d="M7 18v2.5M17 18v2.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="16.5 9 10.5 15 7.5 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-plus-sq" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="4"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4v8a3 3 0 0 0 3 3h7"/><path d="M5 20h12a2 2 0 0 0 2-2v-1"/><path d="M10 15v5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-title" id="navTitle">Vigía Bus</div>
+    <button class="nav-btn glass" id="btnReload" aria-label="Actualizar datos"><svg class="ic spin-target"><use href="#i-refresh"/></svg></button>
+    <button class="nav-btn glass" id="btnSettings" aria-label="Ajustes"><svg class="ic"><use href="#i-gear"/></svg></button>
+  </div>
+</header>
+
 <main>
-  <header>
-    <h1>🚌 Vigía Burgos → Valladolid<small id="sub">Bus de las 18:00 · cargando…</small></h1>
-    <button class="icon-btn" id="btnSettings" title="Ajustes" aria-label="Ajustes">⚙️</button>
-  </header>
-
-  <section class="card" id="settings" hidden>
-    <h2>Ajustes</h2>
-    <label for="tok">Token de GitHub (solo se guarda en este navegador)</label>
-    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
-    <p class="hint">Necesario para guardar fechas y lanzar comprobaciones. Fine-grained token con permisos <b>Contents</b> y <b>Actions</b> de lectura/escritura sobre este repo.</p>
-    <div class="row" style="margin-top:12px">
-      <div style="flex:1;min-width:120px"><label for="w0">Vigilar desde</label><input id="w0" type="time"></div>
-      <div style="flex:1;min-width:120px"><label for="w1">hasta</label><input id="w1" type="time"></div>
-    </div>
-    <p class="hint">Avisa de cualquier bus que salga en esa franja (incluye refuerzos).</p>
-    <div class="row" style="margin-top:12px;justify-content:flex-end">
-      <button id="btnSaveSettings" class="primary">Guardar ajustes</button>
-    </div>
+  <section class="hero">
+    <div class="route"><span class="app-badge"><svg class="ic"><use href="#i-bus"/></svg></span>Burgos <svg class="ic xs"><use href="#i-arrow"/></svg> Valladolid</div>
+    <h1>Vigía Bus</h1>
+    <p class="sub" id="sub">Cargando…</p>
   </section>
 
-  <section class="card">
-    <div class="status-line" id="runStatus">Comprobando estado…</div>
-    <div class="row" style="margin-top:10px">
-      <button id="btnCheck">🔄 Comprobar ahora</button>
-      <button id="btnReload">Recargar datos</button>
-    </div>
-  </section>
+  <div class="layout">
+    <div class="col col-left">
+      <section class="glass card" aria-label="Estado del vigilante">
+        <div class="status-head">
+          <span class="pulse" id="pulse"></span>
+          <div><div class="status-title" id="runTitle">Comprobando estado…</div><div class="status-sub" id="runSub">&nbsp;</div></div>
+        </div>
+        <div class="stats">
+          <button class="stat ok" data-s="V"><b id="nV">–</b><span>Con plaza</span></button>
+          <button class="stat full" data-s="F"><b id="nF">–</b><span>Completas</span></button>
+          <button class="stat none" data-s="N"><b id="nN">–</b><span>Sin datos</span></button>
+        </div>
+        <button class="btn-primary" id="btnCheck"><svg class="ic"><use href="#i-bolt"/></svg>Comprobar ahora</button>
+      </section>
 
-  <section class="card">
-    <div class="cal-head">
-      <button class="icon-btn" id="prev" aria-label="Mes anterior">‹</button>
-      <strong id="monthLabel"></strong>
-      <button class="icon-btn" id="next" aria-label="Mes siguiente">›</button>
+      <section class="glass card" aria-label="Calendario">
+        <div class="cal-head">
+          <div class="month" id="monthLabel"></div>
+          <div class="cal-nav">
+            <button class="circle-btn" id="prev" aria-label="Mes anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+            <button class="circle-btn" id="next" aria-label="Mes siguiente"><svg class="ic"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="wds"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="cal-vp" id="calVp"><div class="grid" id="cal"></div></div>
+        <div class="cal-foot">
+          <div class="legend">
+            <span><i class="dot V"></i>Libre</span>
+            <span><i class="dot F"></i>Completo</span>
+            <span><i class="dot absent"></i>Sin datos</span>
+          </div>
+          <div class="save" id="saveBar" aria-live="polite"></div>
+        </div>
+      </section>
     </div>
-    <div class="grid" id="cal"></div>
-    <div class="legend">
-      <span><i class="dot V"></i>Plaza libre</span>
-      <span><i class="dot F"></i>Completo</span>
-      <span><i class="dot absent"></i>Sin datos / no aparece</span>
-    </div>
-    <div class="save-bar">
-      <span class="pending" id="pending"></span>
-      <button class="primary" id="btnSave" disabled>Guardar fechas</button>
-    </div>
-  </section>
 
-  <section class="card">
-    <h2>Fechas vigiladas</h2>
-    <div id="list"></div>
-  </section>
+    <div class="col">
+      <h2 class="section-title">Fechas vigiladas <span class="count" id="count"></span></h2>
+      <div class="glass list" id="list"></div>
+    </div>
+  </div>
 </main>
-<div class="toast" id="toast"></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head" id="sheetGrab">
+    <div class="grabber"></div>
+    <div class="sheet-bar"><h2 id="sheetTitle">Ajustes</h2><button class="done" id="btnDone">OK</button></div>
+  </div>
+  <div class="sheet-body">
+    <div class="g-label">Acceso</div>
+    <div class="group">
+      <div class="g-row"><span class="lead teal"><svg class="ic"><use href="#i-key"/></svg></span>
+        <input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Token de GitHub" aria-label="Token de GitHub"></div>
+    </div>
+    <p class="g-foot" id="tokState">Solo hace falta para guardar fechas y arrancar el vigilante. Fine-grained token con <b>Contents</b> y <b>Actions</b> de lectura/escritura sobre este repo.</p>
+
+    <div class="g-label">Franja vigilada</div>
+    <div class="group">
+      <div class="g-row"><span class="lead blue"><svg class="ic"><use href="#i-clock"/></svg></span><label for="w0">Desde</label><input id="w0" type="time"></div>
+      <div class="g-row"><span class="lead blue"><svg class="ic"><use href="#i-clock"/></svg></span><label for="w1">Hasta</label><input id="w1" type="time"></div>
+    </div>
+    <p class="g-foot">Avisa de cualquier bus que salga en esa franja, refuerzos incluidos.</p>
+
+    <div id="magic" hidden>
+      <div class="g-label">No volver a poner el token</div>
+      <div class="group">
+        <button class="g-row" id="btnMagic"><span class="lead orange"><svg class="ic"><use href="#i-plus-sq"/></svg></span><span class="grow">Preparar acceso directo</span><svg class="ic sm chev"><use href="#i-right"/></svg></button>
+        <button class="g-row" id="btnShareLink"><span class="lead indigo"><svg class="ic"><use href="#i-link"/></svg></span><span class="grow">Enlace para otro móvil</span><svg class="ic sm chev"><use href="#i-share"/></svg></button>
+      </div>
+      <p class="g-foot">El icono de la pantalla de inicio lleva el token dentro, así que no se pierde aunque el navegador borre sus datos.</p>
+      <ol class="steps" id="magicSteps" hidden>
+        <li>Pulsa <b>Compartir</b> en Safari (el cuadrado con la flecha).</li>
+        <li>Elige <b>Añadir a pantalla de inicio</b> → <b>Añadir</b>.</li>
+        <li>Ábrela siempre desde ese icono. No compartas esa dirección: lleva tu token.</li>
+      </ol>
+    </div>
+
+    <div class="sheet-actions"><button class="btn-primary" id="btnSaveSettings">Guardar ajustes</button></div>
+  </div>
+</section>
+
+<div class="hud glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $ = s => document.querySelector(s);
-const WD = ['lun','mar','mié','jue','vie','sáb','dom'];
+const ic = (n, cls='') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LABEL = {V:'Plaza libre', F:'Completo', absent:'No aparece', unknown:'Sin comprobar'};
+const SAVE_DELAY = 1200;      // espera tras el último toque antes de guardar
+const REFRESH_EVERY = 90000;  // refresco en segundo plano
 
-// --- Repo: owner.github.io/repo  (se puede forzar con ?repo=owner/name)
+/* ═════════ Movimiento: muelles con respuesta/amortiguación (como iOS) ═════════ */
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+function spring({from, to, velocity=0, response=.4, damping=1, onUpdate, onDone}){
+  if (RM.matches){ onUpdate(to); onDone?.(); return {stop(){}}; }
+  const k = (2*Math.PI/response)**2, c = 4*Math.PI*damping/response;
+  let x = from, v = velocity, last = performance.now(), raf, alive = true;
+  const tick = now => {
+    if (!alive) return;
+    const dt = Math.min(.064, (now-last)/1000); last = now;
+    const n = Math.max(1, Math.ceil(dt/.004)), h = dt/n;
+    for (let i=0;i<n;i++){ const a = -k*(x-to) - c*v; v += a*h; x += v*h; }
+    if (Math.abs(x-to) < .4 && Math.abs(v) < 8){ alive=false; onUpdate(to); onDone?.(); return; }
+    onUpdate(x); raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return {stop(){ alive=false; cancelAnimationFrame(raf); }};
+}
+function tracker(){
+  const pts = [];
+  return {
+    add(p){ const t=performance.now(); pts.push({p,t}); while (pts.length>2 && t-pts[0].t>90) pts.shift(); },
+    v(){ if (pts.length<2) return 0; const a=pts[0], b=pts[pts.length-1], dt=(b.t-a.t)/1000; return dt>0 ? (b.p-a.p)/dt : 0; },
+  };
+}
+const project = (v, d=.998) => (v/1000)*d/(1-d);
+const rubberband = (o, dim, c=.55) => (o*dim*c)/(dim + c*Math.abs(o));
+const haptic = () => { try{ navigator.vibrate?.(8); }catch{} };
+
+/* ═════════ Repo y token ═════════ */
 function repoFromLocation(){
   const q = new URLSearchParams(location.search).get('repo');
   if (q) { try{localStorage.setItem('repo', q)}catch{}; return q; }
@@ -154,16 +463,36 @@ function repoFromLocation(){
 }
 const REPO = repoFromLocation();
 const API = `https://api.github.com/repos/${REPO}`;
-const getTok = () => { try{return localStorage.getItem('ghtok')||''}catch{return ''} };
 
+// El token se guarda en el navegador y, si la dirección lleva #k=…, se toma de ahí.
+// El acceso directo de la pantalla de inicio guarda esa dirección, así que vuelve aunque iOS borre los datos.
+const hashTok = (() => { const m = location.hash.match(/[#&]k=([^&]+)/); return m ? decodeURIComponent(m[1]) : ''; })();
+if (hashTok) { try{ localStorage.setItem('ghtok', hashTok); }catch{} }
+let memTok = hashTok;
+const getTok = () => { try{ return localStorage.getItem('ghtok') || memTok; }catch{ return memTok; } };
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const magicUrl = () => `${location.origin}${location.pathname}${location.search}#k=${encodeURIComponent(getTok())}`;
+const setTok = t => {
+  memTok = t;
+  try{ t ? localStorage.setItem('ghtok', t) : localStorage.removeItem('ghtok'); }catch{}
+  if (/[#&]k=/.test(location.hash)) history.replaceState(null, '', t ? magicUrl() : location.pathname + location.search);
+};
+
+/* ═════════ Estado ═════════ */
 let config = null, configSha = null, state = {dates:{}};
-let selected = new Set();
+let selected = new Set();           // lo que ve el usuario (incluye cambios sin guardar)
 let viewMonth = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+let saveTimer = null, saving = false, lastSaveAt = 0;
+let refreshing = false, lastRefresh = 0, lastDispatch = 0;
+let watcherActive = false;
 
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
+function toast(msg, icon='check-circle'){
+  const t=$('#toast'); t.innerHTML = ic(icon) + `<span>${esc(msg)}</span>`;
+  t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'), 2800);
+}
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parseIso = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
-const todayIso = iso(new Date());
+const todayIso = () => iso(new Date());
 const cap = t => t.charAt(0).toUpperCase()+t.slice(1);
 function fmtDate(s){ const d=parseIso(s); return cap(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})); }
 function fmtTs(s){ const d=new Date(s); return d.toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
@@ -177,33 +506,68 @@ async function gh(path, opts={}){
   const headers = {'Accept':'application/vnd.github+json', ...(opts.headers||{})};
   const tok = getTok(); if (tok) headers.Authorization = `Bearer ${tok}`;
   const r = await fetch(API+path, {...opts, headers, cache:'no-store'});
-  if (!r.ok && r.status !== 204) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0,160)}`);
+  if (!r.ok && r.status !== 204){ const e = new Error(`GitHub ${r.status}: ${(await r.text()).slice(0,160)}`); e.status = r.status; throw e; }
   return r.status === 204 ? null : r.json();
 }
+async function readRaw(path){ // sin token: raw (sin límite de API, puede ir ~5 min retrasado)
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`, {cache:'no-store'});
+  if (!r.ok) throw new Error(`raw ${r.status}`);
+  return {data: await r.json(), sha: null};
+}
+let tokWarned = false;
 async function readFile(path){
-  if (!getTok()){ // sin token: raw (sin límite de API, puede ir ~5 min retrasado)
-    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`);
-    if (!r.ok) throw new Error(`raw ${r.status}`);
-    return {data: await r.json(), sha: null};
-  }
-  const j = await gh(`/contents/${path}?ref=main&t=${Date.now()}`);
-  return {data: JSON.parse(b64decode(j.content)), sha: j.sha};
-}
-
-async function load(){
-  if (!REPO){ $('#sub').textContent='Abre esta página desde GitHub Pages (o añade ?repo=usuario/repo)'; return; }
+  if (!getTok()) return readRaw(path);
   try{
-    const c = await readFile('config.json'); config=c.data; configSha=c.sha;
-    try{ state = (await readFile('data/state.json')).data; }catch{ state={dates:{}}; }
-  }catch(e){ toast('No pude leer los datos: '+e.message); return; }
-  selected = new Set(config.dates||[]);
-  const w = config.window||['17:45','18:45'];
-  $('#w0').value=w[0]; $('#w1').value=w[1];
-  $('#sub').textContent = `Salidas entre ${w[0]} y ${w[1]} · ${selected.size} fecha${selected.size===1?'':'s'}`;
-  renderCal(); renderList(); updatePending(); loadRunStatus();
+    const j = await gh(`/contents/${path}?ref=main&t=${Date.now()}`);
+    return {data: JSON.parse(b64decode(j.content)), sha: j.sha};
+  }catch(e){
+    // token caducado o límite de la API: al menos que se vean los datos
+    if (e.status===401 && !tokWarned){ tokWarned=true; toast('Tu token no funciona: ponlo de nuevo en Ajustes', 'alert'); }
+    return readRaw(path);
+  }
 }
 
-// --- Estado de una fecha: el mejor de los servicios dentro de la franja
+/* ═════════ Fechas: guardadas vs. las que ve el usuario ═════════ */
+const futureSorted = arr => [...arr].filter(d=>d>=todayIso()).sort();
+const savedDates = () => futureSorted(config?.dates||[]);
+const shownDates = () => futureSorted(selected);
+const isDirty = () => savedDates().join() !== shownDates().join();
+
+/* ═════════ Carga / refresco: nunca pisa lo que el usuario está tocando ═════════ */
+async function refresh(manual){
+  if (!REPO){ $('#sub').textContent='Abre esta página desde GitHub Pages (o añade ?repo=usuario/repo)'; return; }
+  if (refreshing) return;
+  refreshing = true; lastRefresh = Date.now();
+  $('#btnReload').classList.add('spinning');
+  try{
+    const [c, s] = await Promise.all([
+      readFile('config.json'),
+      readFile('data/state.json').then(r=>r.data).catch(()=>null),
+    ]);
+    const first = !config;
+    const remoteChanged = c.sha ? c.sha !== configSha : JSON.stringify(c.data) !== JSON.stringify(config);
+    // Justo después de guardar, GitHub puede devolver aún la versión vieja: se ignora un rato.
+    const busy = saving || saveTimer || Date.now() - lastSaveAt < 60000;
+    if (first || (remoteChanged && !busy)){
+      const wasDirty = config && isDirty();
+      config = c.data; configSha = c.sha;
+      if (first || !wasDirty) selected = new Set(config.dates||[]);
+    }
+    if (s) state = s;
+    renderAll();
+    loadRunStatus();
+    if (manual) toast('Datos actualizados');
+    if (first && !getTok()) setTimeout(openSettings, 500);
+  }catch(e){
+    if (!config) $('#sub').textContent = 'No pude leer los datos';
+    if (manual || !config) toast('No pude leer los datos: '+e.message, 'alert');
+  }finally{
+    refreshing = false;
+    $('#btnReload').classList.remove('spinning');
+  }
+}
+
+/* ═════════ Estado de una fecha: el mejor de los buses de la franja ═════════ */
 function inWindow(t){ const w=config?.window||['17:45','18:45']; return t>=w[0] && t<=w[1]; }
 function dayStatus(dIso){
   const ds = state.dates?.[dIso]; if (!ds) return 'unknown';
@@ -213,39 +577,128 @@ function dayStatus(dIso){
   return ds.lastCheck ? 'absent' : 'unknown';
 }
 
+let lastSig = '';
+function renderAll(){
+  const sig = JSON.stringify([state.updated, state.dates, config, [...selected].sort(), viewMonth.getTime()]);
+  updateSummary();
+  if ($('#settings').hidden) fillWindowInputs();   // no pisar lo que se está editando
+  if (sig === lastSig) return;                       // nada nuevo: no tocar el DOM
+  lastSig = sig;
+  renderCal(); renderList();
+}
+
+function fillWindowInputs(){
+  const w = config?.window||['17:45','18:45']; $('#w0').value=w[0]; $('#w1').value=w[1];
+}
+
+function setNum(sel, v){
+  const el=$(sel); if (el.textContent === String(v)) return;
+  el.textContent = v;
+  if (!RM.matches) el.animate([{transform:'translateY(8px)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.32,.72,0,1)'});
+}
+function updateSummary(){
+  if (!config) return;
+  const w = config.window||['17:45','18:45'], dates = shownDates(), n = dates.length;
+  $('#sub').textContent = `${n} fecha${n===1?'':'s'} · salidas de ${w[0]} a ${w[1]}`;
+  $('#count').textContent = n ? n : '';
+  const c = {V:0,F:0,N:0};
+  dates.forEach(d => { const s=dayStatus(d); s==='V'?c.V++ : s==='F'?c.F++ : c.N++; });
+  setNum('#nV', c.V); setNum('#nF', c.F); setNum('#nN', c.N);
+}
+
+/* ═════════ Calendario ═════════ */
+function paintDay(b, k, pop){
+  const on = selected.has(k);
+  b.classList.toggle('sel', on);
+  b.setAttribute('aria-pressed', on);
+  b.querySelector('.dot')?.remove();
+  if (on){
+    const i = document.createElement('i');
+    const known = (config?.dates||[]).includes(k) || state.dates?.[k];
+    i.className = 'dot ' + (known ? dayStatus(k) : 'pend');
+    b.appendChild(i);
+  }
+  if (pop && !RM.matches) b.querySelector('.n').animate(
+    on ? [{transform:'scale(.78)'},{transform:'scale(1.06)'},{transform:'scale(1)'}] : [{transform:'scale(.9)'},{transform:'scale(1)'}],
+    {duration: on ? 380 : 220, easing:'cubic-bezier(.32,.72,0,1)'});
+}
+
 function renderCal(){
-  const cal=$('#cal'); cal.innerHTML='';
-  WD.forEach(w=>{ const e=document.createElement('div'); e.className='wd'; e.textContent=w; cal.appendChild(e); });
-  $('#monthLabel').textContent = cap(viewMonth.toLocaleDateString('es-ES',{month:'long',year:'numeric'}));
+  const frag=document.createDocumentFragment(), today=todayIso();
+  const mName = viewMonth.toLocaleDateString('es-ES',{month:'long'});
+  $('#monthLabel').innerHTML = `${cap(mName)} <span class="yr">${viewMonth.getFullYear()}</span>`;
   const first = (viewMonth.getDay()+6)%7;
-  for (let i=0;i<first;i++) cal.appendChild(document.createElement('div'));
+  for (let i=0;i<first;i++) frag.appendChild(document.createElement('div'));
   const days = new Date(viewMonth.getFullYear(), viewMonth.getMonth()+1, 0).getDate();
   for (let n=1;n<=days;n++){
     const d = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), n), k=iso(d);
-    const b=document.createElement('button'); b.className='day';
-    if (d.getDay()===5||d.getDay()===0) b.classList.add('weekend-fri');
-    if (k===todayIso) b.classList.add('today');
-    if (selected.has(k)) b.classList.add('sel');
-    b.disabled = k < todayIso;
-    b.setAttribute('aria-pressed', selected.has(k));
+    const b=document.createElement('button'); b.className='day'; b.type='button';
+    if (d.getDay()===5||d.getDay()===0) b.classList.add('wk');
+    if (k===today) b.classList.add('today');
+    b.disabled = k < today;
     b.setAttribute('aria-label', fmtDate(k));
-    b.innerHTML = `<span>${n}</span>`;
-    if (selected.has(k)){ const st=dayStatus(k); b.innerHTML += `<i class="dot ${st}"></i>`; }
-    b.onclick = () => { selected.has(k)?selected.delete(k):selected.add(k); renderCal(); updatePending(); };
-    cal.appendChild(b);
+    b.innerHTML = `<span class="n">${n}</span>`;
+    paintDay(b, k);
+    b.onclick = () => {
+      if (calSuppressClick) return;
+      selected.has(k) ? selected.delete(k) : selected.add(k);
+      paintDay(b, k, true); haptic(); updateSummary(); renderList();
+      lastSig = '';  // el siguiente refresco sí debe repintar
+      scheduleSave();
+    };
+    frag.appendChild(b);
   }
+  $('#cal').replaceChildren(frag);
 }
 
-function updatePending(){
-  const orig = new Set((config?.dates||[]).filter(d=>d>=todayIso));
-  const cur = new Set([...selected].filter(d=>d>=todayIso));
-  const add=[...cur].filter(d=>!orig.has(d)).length, rem=[...orig].filter(d=>!cur.has(d)).length;
-  const dirty = add||rem;
-  $('#btnSave').disabled = !dirty;
-  $('#pending').textContent = dirty ? [add&&`+${add} nueva${add>1?'s':''}`, rem&&`−${rem} quitada${rem>1?'s':''}`].filter(Boolean).join(' · ') + ' sin guardar' : '';
+// Deslizar el calendario: sigue al dedo 1:1, proyecta la inercia y cambia de mes con un muelle.
+const calVp = $('#calVp'), calGrid = $('#cal');
+let calX = 0, calAnim = null, cdrag = null, calSuppressClick = false;
+function setCalX(x){
+  calX = x; const w = calVp.offsetWidth || 320;
+  calGrid.style.transform = x ? `translate3d(${x}px,0,0)` : '';
+  calGrid.style.opacity = x ? Math.max(0, 1 - Math.abs(x)/w*1.25) : '';
 }
+function goMonth(dir, velocity=0){
+  const w = calVp.offsetWidth || 320;
+  calAnim?.stop();
+  viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth()+dir, 1);
+  renderCal(); lastSig = '';
+  // el mes nuevo entra por el lado contrario, continuando el gesto y conservando su velocidad
+  const from = Math.abs(calX) > 1 ? calX + dir*w : dir*w*.45;
+  const v = Math.max(-2500, Math.min(2500, velocity));
+  calAnim = spring({from, to:0, velocity:v, response:.42, damping:1, onUpdate:setCalX});
+}
+calVp.addEventListener('pointerdown', e => {
+  if (e.pointerType==='mouse' && e.button!==0) return;
+  cdrag = {x0:e.clientX, y0:e.clientY, active:false, t:tracker()};
+});
+calVp.addEventListener('pointermove', e => {
+  if (!cdrag) return;
+  const dx = e.clientX-cdrag.x0, dy = e.clientY-cdrag.y0;
+  if (!cdrag.active){
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ cdrag = null; return; }   // es scroll vertical
+    if (Math.abs(dx) < 10) return;
+    cdrag.active = true; cdrag.x0 = e.clientX; cdrag.start = calX;
+    calAnim?.stop(); calVp.setPointerCapture(e.pointerId);
+  }
+  cdrag.t.add(e.clientX);
+  setCalX(cdrag.start + e.clientX - cdrag.x0);
+});
+function calRelease(){
+  if (!cdrag) return;
+  const was = cdrag.active, v = cdrag.t.v(); cdrag = null;
+  if (!was) return;
+  calSuppressClick = true; setTimeout(()=>calSuppressClick=false, 80);
+  const w = calVp.offsetWidth, proj = calX + project(v, .99);
+  if (proj < -w*.3) goMonth(1, v);
+  else if (proj > w*.3) goMonth(-1, v);
+  else calAnim = spring({from:calX, to:0, velocity:v, response:.35, damping:.85, onUpdate:setCalX});
+}
+calVp.addEventListener('pointerup', calRelease);
+calVp.addEventListener('pointercancel', calRelease);
 
-// --- Ventanas en las que hubo plaza libre, a partir de los eventos
+/* ═════════ Lista de fechas ═════════ */
 function availabilityWindows(ds){
   const bySvc = {};
   for (const e of (ds.events||[])) (bySvc[e.svc] ??= []).push(e);
@@ -263,38 +716,62 @@ function availabilityWindows(ds){
 }
 
 function renderList(){
-  const list=$('#list'); list.innerHTML='';
-  const dates=[...(config?.dates||[])].filter(d=>d>=todayIso).sort();
-  if (!dates.length){ list.innerHTML='<div class="empty">Toca días en el calendario y guarda para empezar a vigilar.</div>'; return; }
+  const list=$('#list');
+  const open = new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.k)); // conservar desplegables abiertos
+  const dates = shownDates();
+  if (!dates.length){
+    list.innerHTML = `<div class="empty-state">${ic('calendar')}<b>Sin fechas todavía</b>Toca días en el calendario para empezar a vigilarlos.</div>`;
+    return;
+  }
+  const saved = new Set(config?.dates||[]);
+  let out = '';
   for (const d of dates){
-    const ds = state.dates?.[d], st=dayStatus(d);
-    const el=document.createElement('div'); el.className='date-item';
-    let html = `<div class="date-top"><div><div class="date-title">${fmtDate(d)}</div>
-      <div class="status-line">${ds?.initialized?`Vigilando desde ${fmtTs(ds.firstCheck||ds.lastCheck)}`:'Pendiente de la primera comprobación'}</div></div>
-      <span class="pill ${st}">${LABEL[st]}</span></div>`;
+    const ds = state.dates?.[d], st = dayStatus(d), dt = parseIso(d);
+    const isNew = !saved.has(d);
+    const sub = ds?.initialized ? `Vigilando desde ${fmtTs(ds.firstCheck||ds.lastCheck)}` : (isNew ? 'Se guarda sola en un momento' : 'Pendiente de la primera comprobación');
+    let html = `<article class="item" data-s="${st==='V'?'V':st==='F'?'F':'N'}" id="d-${d}">
+      <div class="item-head">
+        <div class="chip ${st}"><span class="dw">${dt.toLocaleDateString('es-ES',{weekday:'short'}).replace('.','')}</span><span class="dn">${dt.getDate()}</span></div>
+        <div class="item-main"><div class="item-title">${fmtDate(d)}</div><div class="item-sub">${sub}</div></div>
+        <span class="pill ${isNew && !ds ? 'new' : st}">${isNew && !ds ? 'Nueva' : LABEL[st]}</span>
+      </div><div class="item-body">`;
     if (ds){
       const svcs = Object.entries(ds.services||{}).sort((a,b)=>a[1].time.localeCompare(b[1].time));
       const win = svcs.filter(([,s])=>inWindow(s.time)), rest = svcs.filter(([,s])=>!inWindow(s.time));
-      const row = ([id,s]) => `<div class="svc"><i class="dot ${s.state}"></i><span class="t">${s.time} → ${s.arrival}</span>
-        <span class="s">${LABEL[s.state]}${s.state!=='absent'&&s.since?` desde ${fmtTs(s.since)}`:''}</span>
-        ${id!==(config.mainService||'10088') && inWindow(s.time) ? '<span class="tag">refuerzo</span>':''}</div>`;
-      html += `<div class="services">${win.length?win.map(row).join(''):'<div class="svc s">Ningún bus en la franja aparece en ALSA (aún no a la venta o completo y oculto).</div>'}</div>`;
+      const row = ([id,s]) => `<div class="svc"><i class="dot ${s.state}"></i><div class="svc-main"><span class="t">${s.time}<span class="arr">→</span>${s.arrival}</span>
+        <span class="s">${LABEL[s.state]}${s.state!=='absent'&&s.since?` desde ${fmtTs(s.since)}`:''}</span></div>
+        ${id!==(config.mainService||'10088') && inWindow(s.time) ? '<span class="tag">Refuerzo</span>':''}</div>`;
+      html += `<div class="svcs">${win.length ? win.map(row).join('') : '<div class="svc empty">Ningún bus de la franja aparece en ALSA (aún no está a la venta, o está completo y oculto).</div>'}</div>`;
       const wins = availabilityWindows(ds);
       if (wins.length){
-        html += `<div class="hist">Momentos con plaza libre:<ul>${wins.map(w=>{
-          const end = w.to ? `hasta ${fmtTs(w.to)} <span class="missed">(${fmtDur(new Date(w.to)-new Date(w.from))})</span>` : '<b>¡sigue libre!</b>';
-          return `<li><span>•</span><span><b>${w.time}</b> desde ${fmtTs(w.from)} ${end}${w.nuevo?' · bus nuevo':''}</span></li>`;
+        html += `<div class="hist"><div class="hist-title">Momentos con plaza libre</div><ul>${wins.map(w=>{
+          const end = w.to ? `hasta ${fmtTs(w.to)} · <span class="missed">${fmtDur(new Date(w.to)-new Date(w.from))}</span>` : '<span class="live">¡sigue libre!</span>';
+          return `<li>${ic('seat','sm')}<span><b>${w.time}</b> desde ${fmtTs(w.from)} ${end}${w.nuevo?' · bus nuevo':''}</span></li>`;
         }).join('')}</ul></div>`;
       } else if (ds.initialized){
         html += `<div class="hist">Aún no se ha liberado ninguna plaza desde que lo vigilo.</div>`;
       }
-      if (rest.length) html += `<details><summary>Otros buses del día (${rest.length})</summary><div class="services">${rest.map(row).join('')}</div></details>`;
+      if (rest.length) html += `<details data-k="${d}"${open.has(d)?' open':''}><summary>Otros buses del día (${rest.length}) ${ic('down','sm')}</summary><div class="svcs">${rest.map(row).join('')}</div></details>`;
     }
-    el.innerHTML=html; list.appendChild(el);
+    out += html + '</div></article>';
   }
+  list.innerHTML = out;
 }
 
-let watcherActive = false;
+// Tocar un contador lleva a la primera fecha con ese estado
+document.querySelectorAll('.stat').forEach(b => b.onclick = () => {
+  const el = document.querySelector(`.item[data-s="${b.dataset.s}"]`);
+  if (!el) { toast('No hay fechas con ese estado', 'calendar'); return; }
+  el.scrollIntoView({behavior: RM.matches ? 'auto' : 'smooth', block:'center'});
+  el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 700);
+});
+
+/* ═════════ Estado del vigilante ═════════ */
+function setRun(kind, title, sub){
+  $('#pulse').className = 'pulse ' + kind;
+  $('#runTitle').textContent = title;
+  $('#runSub').innerHTML = sub || '&nbsp;';
+}
 async function loadRunStatus(){
   try{
     // El activo se pide aparte: las ejecuciones en cola canceladas lo sacan rápido de las últimas N.
@@ -307,69 +784,239 @@ async function loadRunStatus(){
     watcherActive = !!active;
     const last = runs.find(r=>r.status==='completed' && r.conclusion!=='cancelled' && r.conclusion!=='skipped');
     if (active){
-      $('#runStatus').innerHTML = `<i class="dot V"></i>Vigilante activo: revisa todas tus fechas cada ~3 min` + (state.updated ? ` · último cambio detectado ${ago(state.updated)}` : '');
+      setRun('on', 'Vigilando', 'Revisa tus fechas cada ~3 min' + (state.updated ? ` · último cambio ${ago(state.updated)}` : ''));
     } else if (last){
-      const ok = last.conclusion==='success';
-      $('#runStatus').innerHTML = `<i class="dot ${ok?'unknown':'F'}"></i>Vigilante parado · última ejecución ${ago(last.updated_at)}` +
-        (ok ? ' · pulsa «Comprobar ahora» para arrancarlo' : ` · <a href="${last.html_url}" target="_blank" rel="noopener">falló, ver log</a>`);
-    } else $('#runStatus').textContent='El vigilante todavía no se ha ejecutado.';
-  }catch{ $('#runStatus').textContent='No pude consultar las ejecuciones de GitHub.'; }
+      if (last.conclusion==='success') setRun('', 'Vigilante en pausa', `Última ronda ${ago(last.updated_at)} · pulsa Comprobar para arrancarlo`);
+      else setRun('err', 'El vigilante falló', `${ago(last.updated_at)} · <a href="${esc(last.html_url)}" target="_blank" rel="noopener">Ver registro</a>`);
+    } else setRun('', 'Sin ejecuciones todavía', 'Pulsa Comprobar para arrancar el vigilante');
+  }catch{ setRun('err', 'Sin conexión con GitHub', 'No pude consultar las ejecuciones'); }
+}
+
+/* ═════════ Guardado automático ═════════ */
+function setSaveBar(kind, html){
+  const bar=$('#saveBar'); bar.className='save'+(kind?' '+kind:''); bar.innerHTML=html||'';
+  clearTimeout(setSaveBar._t);
+  if (kind==='ok') setSaveBar._t=setTimeout(()=>{ if(!isDirty() && !saving) setSaveBar('',''); }, 2600);
+}
+
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  if (!isDirty()){ saveTimer=null; if (!saving) setSaveBar('',''); return; }
+  if (!getTok()){
+    saveTimer=null;
+    setSaveBar('err', `${ic('key','sm')}Sin token · <button id="btnTokNow">Ponerlo</button>`);
+    $('#btnTokNow').onclick = openSettings;
+    return;
+  }
+  setSaveBar('busy', `${ic('clock','sm')}Cambios pendientes`);
+  saveTimer = setTimeout(flushSave, SAVE_DELAY);
+}
+
+async function flushSave(){
+  clearTimeout(saveTimer); saveTimer=null;
+  if (saving) return;
+  if (!isDirty()){ setSaveBar('',''); return; }
+  saving=true;
+  setSaveBar('busy', `${ic('refresh','sm spin')}Guardando…`);
+  const dates = shownDates();
+  const ok = await saveConfig({...config, dates}, `Fechas vigiladas: ${dates.length}`);
+  saving=false; lastSaveAt=Date.now();
+  if (ok){
+    renderCal(); renderList(); updateSummary();
+    if (isDirty()) { scheduleSave(); return; }   // tocó más mientras guardaba
+    setSaveBar('ok', `${ic('check','sm')}Guardado`);
+    ensureWatcher();
+  } else {
+    setSaveBar('err', `${ic('alert','sm')}No se pudo guardar · <button id="btnRetry">Reintentar</button>`);
+    $('#btnRetry').onclick = flushSave;
+  }
 }
 
 async function saveConfig(newCfg, msg){
-  if (!getTok()){ $('#settings').hidden=false; toast('Pon tu token de GitHub en Ajustes'); return false; }
-  for (let attempt=0; attempt<2; attempt++){
+  for (let attempt=0; attempt<3; attempt++){
     try{
       const body = {message:msg, content:b64encode(JSON.stringify(newCfg,null,2)+'\n'), sha:configSha, branch:'main'};
-      const r = await gh('/contents/config.json',{method:'PUT',body:JSON.stringify(body)});
+      const r = await gh('/contents/config.json',{method:'PUT',body:JSON.stringify(body),keepalive:true});
       configSha=r.content.sha; config=newCfg; return true;
     }catch(e){
-      if (attempt===0 && /409|does not match/.test(e.message)){ configSha=(await readFile('config.json')).sha; continue; }
-      toast('Error guardando: '+e.message); return false;
+      if (attempt<2 && (e.status===409 || /does not match/.test(e.message))){
+        try{ configSha=(await readFile('config.json')).sha; }catch{}
+        continue;
+      }
+      if (e.status===401){ toast('El token no es válido o ha caducado', 'alert'); openSettings(); }
+      else toast('Error guardando: '+e.message, 'alert');
+      return false;
     }
   }
+  return false;
 }
 
-$('#btnSave').onclick = async () => {
-  $('#btnSave').disabled=true;
-  const dates=[...selected].filter(d=>d>=todayIso).sort();
-  if (await saveConfig({...config, dates}, `Fechas vigiladas: ${dates.length}`)){
-    toast('Guardado ✓ Se comprobarán en menos de 2–3 min');
-    $('#sub').textContent = `Salidas entre ${config.window[0]} y ${config.window[1]} · ${dates.length} fecha${dates.length===1?'':'s'}`;
-    renderList(); updatePending(); runNow(true);
-  } else updatePending();
-};
-
-$('#btnSaveSettings').onclick = async () => {
-  try{ localStorage.setItem('ghtok', $('#tok').value.trim()); }catch{}
-  const w=[$('#w0').value,$('#w1').value];
-  if (config && w[0] && w[1] && (w[0]!==config.window?.[0] || w[1]!==config.window?.[1])){
-    if (!(await saveConfig({...config, window:w}, `Franja ${w[0]}-${w[1]}`))) return;
-  }
-  toast('Ajustes guardados'); $('#settings').hidden=true; load();
-};
-
-async function runNow(quiet){
-  if (!getTok()){ $('#settings').hidden=false; toast('Pon tu token de GitHub en Ajustes'); return; }
+// Tras guardar, si el vigilante está parado, se arranca (como mucho una vez por minuto).
+async function ensureWatcher(){
+  if (Date.now()-lastDispatch < 60000) return;
   await loadRunStatus();
-  if (watcherActive){ if (!quiet) toast('El vigilante ya está activo: comprueba cada 2 min y coge las fechas nuevas solo.'); return; }
+  if (watcherActive) return;
+  lastDispatch = Date.now();
   try{
     await gh('/actions/workflows/check.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{mode:'vigilante'}})});
-    toast('Vigilante arrancado. Primeros resultados en 1–2 minutos.');
+    toast('Vigilante arrancado · resultados en 1–2 min', 'bolt');
     setTimeout(loadRunStatus, 6000);
-  }catch(e){ toast('No pude lanzarlo: '+e.message); }
+  }catch{}
 }
 
-$('#btnCheck').onclick = () => runNow(false);
-$('#btnReload').onclick = () => { load(); toast('Datos recargados'); };
-$('#btnSettings').onclick = () => { $('#settings').hidden=!$('#settings').hidden; $('#tok').value=getTok(); };
-$('#prev').onclick = () => { viewMonth=new Date(viewMonth.getFullYear(), viewMonth.getMonth()-1, 1); renderCal(); };
-$('#next').onclick = () => { viewMonth=new Date(viewMonth.getFullYear(), viewMonth.getMonth()+1, 1); renderCal(); };
-document.addEventListener('visibilitychange', () => { if (!document.hidden && config) load(); });
+async function runNow(){
+  if (!getTok()){ openSettings(); toast('Pon tu token de GitHub en Ajustes', 'key'); return; }
+  const btn=$('#btnCheck'); btn.classList.add('loading'); btn.disabled=true;
+  try{
+    await loadRunStatus();
+    if (watcherActive){ toast('Ya está vigilando: revisa cada 2 min y coge las fechas nuevas solo', 'check-circle'); return; }
+    await gh('/actions/workflows/check.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{mode:'vigilante'}})});
+    lastDispatch = Date.now();
+    toast('Vigilante arrancado · resultados en 1–2 min', 'bolt');
+    setTimeout(loadRunStatus, 6000);
+  }catch(e){ toast('No pude lanzarlo: '+e.message, 'alert'); }
+  finally{ btn.classList.remove('loading'); btn.disabled=false; }
+}
 
-if (!getTok()) $('#settings').hidden=false;
-load();
-setInterval(() => { if (!document.hidden) load(); }, 120000);
+/* ═════════ Hoja de ajustes: sube con un muelle y se cierra arrastrando ═════════ */
+const sheet=$('#settings'), scrim=$('#scrim'), grab=$('#sheetGrab');
+const wide = () => matchMedia('(min-width: 700px)').matches;
+let sheetY=0, sheetH=600, sheetAnim=null, sheetOpen=false, sdrag=null;
+function setSheetY(y){
+  sheetY = y; sheet.style.setProperty('--y', y+'px');
+  const p = Math.max(0, Math.min(1, 1 - y/sheetH));
+  scrim.style.opacity = p;
+  sheet.style.opacity = wide() ? p : '';
+}
+function measureSheet(){ sheetH = wide() ? Math.max(260, innerHeight*.35) : sheet.offsetHeight + 24; }
+function openSettings(){
+  $('#tok').value = getTok(); fillWindowInputs(); updateMagic();
+  const wasHidden = sheet.hidden;
+  sheet.hidden = false; scrim.hidden = false; measureSheet();
+  if (wasHidden) setSheetY(sheetH);
+  sheetOpen = true; document.body.classList.add('sheet-open');
+  sheetAnim?.stop();
+  sheetAnim = spring({from:sheetY, to:0, response:.42, damping:1, onUpdate:setSheetY});
+}
+function closeSettings(velocity=0){
+  if (sheet.hidden) return;
+  sheetOpen = false; document.body.classList.remove('sheet-open');
+  document.activeElement?.blur?.();
+  sheetAnim?.stop();
+  sheetAnim = spring({from:sheetY, to:sheetH, velocity, response:.38, damping:1, onUpdate:setSheetY,
+    onDone:()=>{ if (!sheetOpen){ sheet.hidden=true; scrim.hidden=true; } }});
+}
+grab.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  grab.setPointerCapture(e.pointerId);
+  sheetAnim?.stop(); measureSheet();
+  sdrag = {y0:e.clientY, start:sheetY, t:tracker()}; sdrag.t.add(e.clientY);
+});
+grab.addEventListener('pointermove', e => {
+  if (!sdrag) return;
+  sdrag.t.add(e.clientY);
+  let y = sdrag.start + e.clientY - sdrag.y0;
+  if (y < 0) y = -rubberband(-y, sheetH);   // resistencia al tirar hacia arriba
+  setSheetY(y);
+});
+function sheetRelease(){
+  if (!sdrag) return;
+  const v = sdrag.t.v(); sdrag = null;
+  const proj = sheetY + project(v, .99);
+  if (proj > sheetH*.4) closeSettings(v);
+  else { sheetOpen = true; sheetAnim = spring({from:sheetY, to:0, velocity:v, response:.32, damping:.82, onUpdate:setSheetY}); }
+}
+grab.addEventListener('pointerup', sheetRelease);
+grab.addEventListener('pointercancel', sheetRelease);
+scrim.onclick = () => closeSettings();
+$('#btnDone').onclick = () => closeSettings();
+addEventListener('keydown', e => { if (e.key==='Escape' && sheetOpen) closeSettings(); });
+
+function updateMagic(){
+  $('#magic').hidden = !getTok();
+  $('#btnMagic').hidden = isStandalone();   // en la app de pantalla de inicio ya está hecho
+}
+async function checkToken(t){
+  const r = await fetch(`https://api.github.com/repos/${REPO}`, {headers:{'Accept':'application/vnd.github+json', Authorization:`Bearer ${t}`}, cache:'no-store'});
+  if (r.status===401) return 'bad';
+  if (!r.ok) return 'unknown';
+  const j = await r.json();
+  return j.permissions?.push ? 'ok' : 'readonly';
+}
+
+$('#btnSaveSettings').onclick = async () => {
+  const btn=$('#btnSaveSettings'); btn.disabled=true;
+  try{
+    const t=$('#tok').value.trim(), hadTok = !!getTok();
+    if (t && t!==getTok()){
+      const st = await checkToken(t).catch(()=> 'unknown');
+      if (st==='bad'){ $('#tokState').innerHTML='<span class="tok-bad">Ese token no funciona. Revisa que esté bien copiado.</span>'; return; }
+      if (st==='readonly'){ $('#tokState').innerHTML='<span class="tok-bad">El token no tiene permiso de escritura en este repo.</span>'; return; }
+      $('#tokState').innerHTML='<span class="tok-ok">✓ Token correcto</span>';
+    }
+    setTok(t);
+    const w=[$('#w0').value,$('#w1').value];
+    if (config && t && w[0] && w[1] && (w[0]!==config.window?.[0] || w[1]!==config.window?.[1])){
+      if (!(await saveConfig({...config, window:w}, `Franja ${w[0]}-${w[1]}`))) return;
+      lastSaveAt = Date.now();
+    }
+    toast('Ajustes guardados');
+    updateMagic();
+    // con el token recién puesto se deja abierta para ofrecer el acceso directo
+    if (t && !hadTok){ measureSheet(); $('#magic').scrollIntoView({behavior:'smooth', block:'nearest'}); }
+    else closeSettings();
+    lastSig=''; refresh();
+    if (isDirty()) scheduleSave();   // guardar lo que estaba esperando al token
+  } finally { btn.disabled=false; }
+};
+
+$('#btnMagic').onclick = () => {
+  history.replaceState(null, '', magicUrl());
+  $('#magicSteps').hidden = false; measureSheet();
+  $('#magicSteps').scrollIntoView({behavior:'smooth', block:'nearest'});
+  toast('Listo: ahora Compartir → Añadir a pantalla de inicio', 'share');
+};
+$('#btnShareLink').onclick = async () => {
+  const url = magicUrl();
+  try{
+    if (navigator.share) await navigator.share({title:'Vigía Bus', url});
+    else { await navigator.clipboard.writeText(url); toast('Enlace copiado · ábrelo en el otro móvil', 'link'); }
+  }catch{}
+};
+
+/* ═════════ Barra de navegación: título grande que se pliega ═════════ */
+const nav=$('#nav'), navTitle=$('#navTitle');
+let navTick=false;
+function onScroll(){
+  if (navTick) return; navTick=true;
+  requestAnimationFrame(() => {
+    const y = scrollY;
+    nav.classList.toggle('scrolled', y > 6);
+    const p = Math.max(0, Math.min(1, (y-48)/28));
+    navTitle.style.opacity = p;
+    navTitle.style.transform = `translate(-50%, calc(-50% + ${(1-p)*6}px))`;
+    navTick=false;
+  });
+}
+addEventListener('scroll', onScroll, {passive:true});
+
+/* ═════════ Botones y ciclo de vida ═════════ */
+$('#btnCheck').onclick = () => runNow();
+$('#btnReload').onclick = () => refresh(true);
+$('#btnSettings').onclick = () => sheetOpen ? closeSettings() : openSettings();
+$('#prev').onclick = () => goMonth(-1);
+$('#next').onclick = () => goMonth(1);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ if (saveTimer) flushSave(); }   // no perder cambios al cambiar de app
+  else if (config && Date.now()-lastRefresh > 20000) refresh();
+});
+addEventListener('pagehide', () => { if (saveTimer) flushSave(); });
+
+updateMagic();
+onScroll();
+refresh();
+setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_EVERY);
 </script>
 </body>
 </html>
