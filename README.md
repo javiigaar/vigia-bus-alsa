@@ -1,4 +1,4 @@
-# 🚌 Vigía bus ALSA Burgos → Valladolid (18:00)
+# 🚌 Vigila Bus ALSA Burgos → Valladolid (18:00)
 
 Comprueba cada pocos minutos en la web de ALSA si hay plazas en el bus de las 18:00 (o refuerzos en esa franja)
 para las fechas elegidas y avisa por Telegram. Dashboard en GitHub Pages para elegir fechas y ver el historial.

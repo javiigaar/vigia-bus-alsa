@@ -326,7 +326,7 @@ def commit_state():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     if os.environ.get("TEST_TELEGRAM") == "true":
-        telegram("✅ <b>Vigía bus conectado</b>\n"
+        telegram("✅ <b>Vigila Bus conectado</b>\n"
                  "Te avisaré aquí cuando se libere el de las 18:00 Burgos → Valladolid.")
         return
     # MAX_MINUTES > 0: modo vigilante, repite rondas hasta agotar ese tiempo

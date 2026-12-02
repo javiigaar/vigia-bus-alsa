@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vigía Bus</title>
+<title>Vigila Bus</title>
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Vigía Bus">
+<meta name="apple-mobile-web-app-title" content="Vigila Bus">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
 <style>
@@ -319,7 +319,7 @@ button.g-row .chev{color:var(--label3)}
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <div class="nav-title" id="navTitle">Vigía Bus</div>
+    <div class="nav-title" id="navTitle">Vigila Bus</div>
     <button class="nav-btn glass" id="btnReload" aria-label="Actualizar datos"><svg class="ic spin-target"><use href="#i-refresh"/></svg></button>
     <button class="nav-btn glass" id="btnSettings" aria-label="Ajustes"><svg class="ic"><use href="#i-gear"/></svg></button>
   </div>
@@ -328,7 +328,7 @@ button.g-row .chev{color:var(--label3)}
 <main>
   <section class="hero">
     <div class="route"><span class="app-badge"><svg class="ic"><use href="#i-bus"/></svg></span>Burgos <svg class="ic xs"><use href="#i-arrow"/></svg> Valladolid</div>
-    <h1>Vigía Bus</h1>
+    <h1>Vigila Bus</h1>
     <p class="sub" id="sub">Cargando…</p>
   </section>
 
@@ -979,7 +979,7 @@ $('#btnMagic').onclick = () => {
 $('#btnShareLink').onclick = async () => {
   const url = magicUrl();
   try{
-    if (navigator.share) await navigator.share({title:'Vigía Bus', url});
+    if (navigator.share) await navigator.share({title:'Vigila Bus', url});
     else { await navigator.clipboard.writeText(url); toast('Enlace copiado · ábrelo en el otro móvil', 'link'); }
   }catch{}
 };
